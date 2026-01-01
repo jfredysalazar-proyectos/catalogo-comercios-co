@@ -69,3 +69,7 @@
 - [ ] Tests de integración para flujos de compra
 - [ ] Documentación de uso para comercios
 - [ ] Guía de configuración inicial
+
+
+## Bugs Reportados
+- [x] Error en Select.Item con value vacío en formulario de productos
