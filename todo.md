@@ -73,3 +73,4 @@
 
 ## Bugs Reportados
 - [x] Error en Select.Item con value vacío en formulario de productos
+- [x] Falta opción para agregar/editar categorías en el panel de control

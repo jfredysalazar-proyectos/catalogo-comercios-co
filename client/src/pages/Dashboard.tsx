@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { Store, Package, ShoppingCart, Settings, Plus } from "lucide-react";
+import { Store, Package, ShoppingCart, Settings, Plus, Layers } from "lucide-react";
 import { Link, Redirect } from "wouter";
 
 export default function Dashboard() {
@@ -77,6 +77,18 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent>
                 <p className="text-xs text-muted-foreground">Ver y editar productos</p>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/dashboard/categories">
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Categorías</CardTitle>
+                <Layers className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs text-muted-foreground">Crear y editar categorías</p>
               </CardContent>
             </Card>
           </Link>
