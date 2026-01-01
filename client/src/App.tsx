@@ -14,6 +14,7 @@ import Cart from "./pages/Cart";
 import StoreSettings from "./pages/StoreSettings";
 import Orders from "./pages/Orders";
 import Categories from "./pages/Categories";
+import ProductDetail from "./pages/ProductDetail";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -28,6 +29,7 @@ function Router() {
       <Route path={"/dashboard/orders"} component={Orders} />
       <Route path={"/dashboard/categories"} component={Categories} />
       <Route path={"/dashboard/settings"} component={StoreSettings} />
+      <Route path="/:slug/product/:productId" component={ProductDetail} />
       <Route path="/:slug/cart" component={Cart} />
       <Route path="/:slug" component={PublicCatalog} />
       <Route path={"/404"} component={NotFound} />

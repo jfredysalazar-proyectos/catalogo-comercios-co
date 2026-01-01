@@ -76,3 +76,6 @@
 - [x] Falta opción para agregar/editar categorías en el panel de control
 - [x] Error 404 al hacer clic en editar producto
 - [x] Las imágenes de productos no se muestran en el catálogo
+- [x] Las imágenes no se cargan en el catálogo público
+- [x] Falta página de detalle de producto con galería de imágenes
+- [x] El carrito de compras no se abre al hacer clic

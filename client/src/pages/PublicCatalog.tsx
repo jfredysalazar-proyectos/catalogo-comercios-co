@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
-import { ShoppingCart, Search, Phone, Mail, MapPin } from "lucide-react";
+import { ShoppingCart, Search, Phone, Mail, MapPin, Package } from "lucide-react";
 import { useState } from "react";
-import { useParams } from "wouter";
+import { useParams, Link } from "wouter";
 import { toast } from "sonner";
 
 export default function PublicCatalog() {
@@ -146,10 +146,12 @@ export default function PublicCatalog() {
               />
             </div>
             {cart.length > 0 && (
-              <Button className="gap-2">
-                <ShoppingCart className="h-5 w-5" />
-                Carrito ({cart.length})
-              </Button>
+              <Link href={`/${slug}/cart`}>
+                <Button className="gap-2">
+                  <ShoppingCart className="h-5 w-5" />
+                  Carrito ({cart.length})
+                </Button>
+              </Link>
             )}
           </div>
         </div>
@@ -169,13 +171,29 @@ export default function PublicCatalog() {
           </Card>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProducts.map((product) => (
+            {filteredProducts.map((product) => {
+              const firstImage = product.images && product.images.length > 0 ? product.images[0]?.url : null;
+              return (
               <Card key={product.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="aspect-square bg-muted flex items-center justify-center">
-                  <div className="text-muted-foreground">Imagen</div>
-                </div>
+                <Link href={`/${slug}/product/${product.id}`}>
+                  <div className="aspect-square bg-muted flex items-center justify-center overflow-hidden">
+                    {firstImage ? (
+                      <img
+                        src={firstImage}
+                        alt={product.name}
+                        className="w-full h-full object-cover hover:scale-105 transition-transform"
+                      />
+                    ) : (
+                      <div className="text-muted-foreground flex items-center justify-center">
+                        <Package className="h-16 w-16" />
+                      </div>
+                    )}
+                  </div>
+                </Link>
                 <CardHeader>
-                  <CardTitle className="line-clamp-2">{product.name}</CardTitle>
+                  <Link href={`/${slug}/product/${product.id}`}>
+                    <CardTitle className="line-clamp-2 hover:text-primary transition-colors">{product.name}</CardTitle>
+                  </Link>
                   <CardDescription className="line-clamp-2">
                     {product.description}
                   </CardDescription>
@@ -210,7 +228,8 @@ export default function PublicCatalog() {
                   </Button>
                 </CardContent>
               </Card>
-            ))}
+            );
+            })}
           </div>
         )}
       </main>
@@ -242,7 +261,7 @@ export default function PublicCatalog() {
             </div>
           </div>
           <div className="border-t pt-8 text-center text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} {store.name}. Catálogo creado con CatálogosCO</p>
+            <p>&copy; 2024 {store.name}. Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>
