@@ -164,7 +164,20 @@ export async function getStoreProducts(storeId: number) {
   const db = await getDb();
   if (!db) return [];
   
-  return db.select().from(products).where(eq(products.storeId, storeId));
+  const prods = await db.select().from(products).where(eq(products.storeId, storeId));
+  
+  // Obtener imágenes para cada producto
+  const productsWithImages = await Promise.all(
+    prods.map(async (prod) => {
+      const images = await getProductImages(prod.id);
+      return {
+        ...prod,
+        images,
+      };
+    })
+  );
+  
+  return productsWithImages;
 }
 
 export async function getProductById(id: number) {
@@ -172,7 +185,15 @@ export async function getProductById(id: number) {
   if (!db) return undefined;
   
   const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
-  return result.length > 0 ? result[0] : undefined;
+  if (result.length === 0) return undefined;
+  
+  const product = result[0];
+  const images = await getProductImages(product.id);
+  
+  return {
+    ...product,
+    images,
+  };
 }
 
 export async function createProduct(data: InsertProduct) {

@@ -74,3 +74,5 @@
 ## Bugs Reportados
 - [x] Error en Select.Item con value vacío en formulario de productos
 - [x] Falta opción para agregar/editar categorías en el panel de control
+- [x] Error 404 al hacer clic en editar producto
+- [x] Las imágenes de productos no se muestran en el catálogo

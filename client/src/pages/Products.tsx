@@ -93,17 +93,29 @@ export default function Products() {
           </Card>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map((product) => (
+            {products.map((product) => {
+              // Obtener la primera imagen del producto
+              const firstImage = product.images && product.images.length > 0 ? product.images[0]?.url : null;
+              
+              return (
               <Card key={product.id} className="overflow-hidden">
-                <div className="aspect-square bg-muted relative">
+                <div className="aspect-square bg-muted relative overflow-hidden">
                   {product.isActive === 0 && (
-                    <div className="absolute top-2 right-2 px-2 py-1 bg-destructive text-destructive-foreground text-xs rounded">
+                    <div className="absolute top-2 right-2 px-2 py-1 bg-destructive text-destructive-foreground text-xs rounded z-10">
                       Inactivo
                     </div>
                   )}
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                    <Package className="h-16 w-16" />
-                  </div>
+                  {firstImage ? (
+                    <img 
+                      src={firstImage} 
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                      <Package className="h-16 w-16" />
+                    </div>
+                  )}
                 </div>
                 <CardHeader>
                   <CardTitle className="line-clamp-1">{product.name}</CardTitle>
@@ -138,7 +150,8 @@ export default function Products() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+            );
+            })}
           </div>
         )}
       </main>

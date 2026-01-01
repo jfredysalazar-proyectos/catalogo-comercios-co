@@ -24,6 +24,7 @@ function Router() {
       <Route path="/store/create" component={CreateStore} />
       <Route path="/dashboard/products" component={Products} />
       <Route path="/dashboard/products/new" component={ProductForm} />
+      <Route path="/dashboard/products/:id/edit" component={ProductForm} />
       <Route path={"/dashboard/orders"} component={Orders} />
       <Route path={"/dashboard/categories"} component={Categories} />
       <Route path={"/dashboard/settings"} component={StoreSettings} />
