@@ -5,14 +5,30 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Dashboard from "./pages/Dashboard";
+import CreateStore from "./pages/CreateStore";
+import Products from "./pages/Products";
+import ProductForm from "./pages/ProductForm";
+import PublicCatalog from "./pages/PublicCatalog";
+import Cart from "./pages/Cart";
+import StoreSettings from "./pages/StoreSettings";
+import Orders from "./pages/Orders";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/store/create" component={CreateStore} />
+      <Route path="/dashboard/products" component={Products} />
+      <Route path="/dashboard/products/new" component={ProductForm} />
+      <Route path="/dashboard/products/:id/edit" component={ProductForm} />
+      <Route path="/dashboard/settings" component={StoreSettings} />
+      <Route path="/dashboard/orders" component={Orders} />
+      <Route path="/:slug/cart" component={Cart} />
+      <Route path="/:slug" component={PublicCatalog} />
       <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
   );

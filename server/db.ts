@@ -1,6 +1,14 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, users,
+  InsertStore, stores,
+  InsertCategory, categories,
+  InsertProduct, products,
+  InsertProductImage, productImages,
+  InsertOrder, orders,
+  InsertOrderItem, orderItems
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +97,172 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Funciones para comercios
+export async function createStore(data: InsertStore) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const [result] = await db.insert(stores).values(data);
+  return result.insertId;
+}
+
+export async function getStoreByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(stores).where(eq(stores.userId, userId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getStoreBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(stores).where(eq(stores.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateStore(id: number, data: Partial<InsertStore>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(stores).set(data).where(eq(stores.id, id));
+}
+
+// Funciones para categorías
+export async function getStoreCategories(storeId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(categories).where(eq(categories.storeId, storeId)).orderBy(categories.displayOrder);
+}
+
+export async function createCategory(data: InsertCategory) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const [result] = await db.insert(categories).values(data);
+  return result.insertId;
+}
+
+export async function updateCategory(id: number, data: Partial<InsertCategory>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(categories).set(data).where(eq(categories.id, id));
+}
+
+export async function deleteCategory(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(categories).where(eq(categories.id, id));
+}
+
+// Funciones para productos
+export async function getStoreProducts(storeId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(products).where(eq(products.storeId, storeId));
+}
+
+export async function getProductById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createProduct(data: InsertProduct) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const [result] = await db.insert(products).values(data);
+  return result.insertId;
+}
+
+export async function updateProduct(id: number, data: Partial<InsertProduct>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(products).set(data).where(eq(products.id, id));
+}
+
+export async function deleteProduct(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(products).where(eq(products.id, id));
+}
+
+// Funciones para imágenes de productos
+export async function getProductImages(productId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(productImages).where(eq(productImages.productId, productId)).orderBy(productImages.displayOrder);
+}
+
+export async function createProductImage(data: InsertProductImage) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const [result] = await db.insert(productImages).values(data);
+  return result.insertId;
+}
+
+export async function deleteProductImage(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.delete(productImages).where(eq(productImages.id, id));
+}
+
+// Funciones para órdenes
+export async function createOrder(data: InsertOrder) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const [result] = await db.insert(orders).values(data);
+  return result.insertId;
+}
+
+export async function getStoreOrders(storeId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(orders).where(eq(orders.storeId, storeId));
+}
+
+export async function updateOrder(id: number, data: Partial<InsertOrder>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(orders).set(data).where(eq(orders.id, id));
+}
+
+export async function getOrderById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(orders).where(eq(orders.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+// Funciones para items de órdenes
+export async function createOrderItem(data: InsertOrderItem) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const [result] = await db.insert(orderItems).values(data);
+  return result.insertId;
+}
+
+export async function getOrderItems(orderId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(orderItems).where(eq(orderItems.orderId, orderId));
+}
