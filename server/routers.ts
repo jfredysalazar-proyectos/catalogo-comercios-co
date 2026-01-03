@@ -244,6 +244,40 @@ export const appRouter = router({
         );
         return { benefits };
       }),
+
+    saveImages: protectedProcedure
+      .input(z.object({
+        productId: z.number(),
+        images: z.array(z.string()),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const { getStoreByUserId, getProductById, createProductImage, deleteProductImage, getProductImages } = await import("./db");
+        const store = await getStoreByUserId(ctx.user.id);
+        if (!store) throw new Error("No tienes un comercio registrado");
+        
+        const product = await getProductById(input.productId);
+        if (!product || product.storeId !== store.id) {
+          throw new Error("No tienes permiso para editar este producto");
+        }
+        
+        const existingImages = await getProductImages(input.productId);
+        for (const img of existingImages) {
+          await deleteProductImage(img.id);
+        }
+        
+        for (let i = 0; i < input.images.length; i++) {
+          const url = input.images[i];
+          const fileKey = url.split('/').pop() || `image-${i}`;
+          await createProductImage({
+            productId: input.productId,
+            url: url,
+            fileKey: fileKey,
+            displayOrder: i,
+          });
+        }
+        
+        return { success: true };
+      }),
   }),
 
   order: router({

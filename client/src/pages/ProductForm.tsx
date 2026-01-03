@@ -64,10 +64,28 @@ export default function ProductForm() {
     }
   }, [product, isEdit]);
 
+  const saveImagesMutation = trpc.product.saveImages.useMutation({
+    onError: (error) => {
+      toast.error(error.message || "Error al guardar imágenes");
+    },
+  });
+
   const createProductMutation = trpc.product.create.useMutation({
-    onSuccess: () => {
-      toast.success("Producto creado exitosamente");
-      setLocation("/dashboard/products");
+    onSuccess: (result) => {
+      if (formData.images.length > 0) {
+        saveImagesMutation.mutate({
+          productId: result.id,
+          images: formData.images,
+        }, {
+          onSuccess: () => {
+            toast.success("Producto creado exitosamente");
+            setLocation("/dashboard/products");
+          },
+        });
+      } else {
+        toast.success("Producto creado exitosamente");
+        setLocation("/dashboard/products");
+      }
     },
     onError: (error) => {
       toast.error(error.message || "Error al crear producto");
@@ -76,8 +94,20 @@ export default function ProductForm() {
 
   const updateProductMutation = trpc.product.update.useMutation({
     onSuccess: () => {
-      toast.success("Producto actualizado exitosamente");
-      setLocation("/dashboard/products");
+      if (formData.images.length > 0 && id) {
+        saveImagesMutation.mutate({
+          productId: parseInt(id),
+          images: formData.images,
+        }, {
+          onSuccess: () => {
+            toast.success("Producto actualizado exitosamente");
+            setLocation("/dashboard/products");
+          },
+        });
+      } else {
+        toast.success("Producto actualizado exitosamente");
+        setLocation("/dashboard/products");
+      }
     },
     onError: (error) => {
       toast.error(error.message || "Error al actualizar producto");

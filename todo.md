@@ -79,3 +79,4 @@
 - [x] Las imágenes no se cargan en el catálogo público
 - [x] Falta página de detalle de producto con galería de imágenes
 - [x] El carrito de compras no se abre al hacer clic
+- [x] CRÍTICO: Las imágenes no se cargan en catálogo ni en detalle de producto
